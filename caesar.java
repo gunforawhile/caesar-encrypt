@@ -18,6 +18,24 @@ public static String encrypt(String text, int shift){
     return result.toString();
 }
 
+public static String decrypt(String text, int shift){
+    StringBuilder result = new StringBuilder();
+
+    // for-each loop
+    for (char character : text.toCharArray()){
+        // decrypt the character by shifitng it back 
+        if(Character.isLetter(character)){
+            char base = Character.isLowerCase(character) ? 'a' : 'A';   
+            char shifted = (char) ((character - base - shift + 26) % 26 + base);
+            result.append(shifted);
+        }else{
+            result.append(character);
+        }
+    }
+
+    return result.toString();
+}
+
 public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
 
@@ -29,6 +47,9 @@ public static void main(String[] args){
 
     String encrypted = encrypt(inputText, shiftValue);
     System.out.println("Encrypted text: " + encrypted);
+
+    String decrypted = decrypt(encrypted, shiftValue);
+    System.out.println("Decrypted text: " + decrypted);
 } 
 
 
