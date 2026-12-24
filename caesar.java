@@ -37,19 +37,25 @@ public static String decrypt(String text, int shift){
 }
 
 public static void main(String[] args){
-    Scanner scanner = new Scanner(System.in);
+    //check if the arguments are valid
+    if (args.length != 3){
+        System.out.println("Commands: ");
+        System.out.println("java caesar.java -e \"text_to_encrypt\" shift_value ");
+        System.out.println("java caesar.java -d \"text_to_decrypt\" shift_value ");
+        return;
+    }
 
-    System.out.print("Enter text to encrypt: ");
-    String inputText = scanner.nextLine();
+    String mode = args[0];
+    String text = args[1];
+    int shift = Integer.parseInt(args[2]);
 
-    System.out.print("Enter shift value (1-25): ");
-    int shiftValue = scanner.nextInt();
-
-    String encrypted = encrypt(inputText, shiftValue);
-    System.out.println("Encrypted text: " + encrypted);
-
-    String decrypted = decrypt(encrypted, shiftValue);
-    System.out.println("Decrypted text: " + decrypted);
+    if(mode.equals("-e")){
+        System.out.println("Encrypted text: " + encrypt(text, shift));
+    }else if(mode.equals("-d")){
+        System.out.println("Decrypted text: " + decrypt(text, shift));
+    }else{ // if command is invalid, eg.: -x
+        System.out.println("Invalid mode. Use -e for encryption or -d for decryption.");
+    }
 } 
 
 
